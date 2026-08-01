@@ -5,6 +5,7 @@ import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "styled-components";
 import Layout from "@/components/Layout";
 import { ToastProvider } from "@/components/ui/Toast";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 import GlobalStyles from "@/ui/styles/GlobalStyles";
 import theme from "@/ui/styles/theme";
 
@@ -18,11 +19,13 @@ export default function App({ Component, pageProps }: AppProps) {
         <div className={`${lexend.className} ${lexend.variable} ${montserrat.variable}`}>
           <ThemeProvider theme={theme}>
             <GlobalStyles />
-            <ToastProvider>
-              <Layout>
-                <Component {...pageProps} />
-              </Layout>
-            </ToastProvider>
+            <LanguageProvider>
+              <ToastProvider>
+                <Layout>
+                  <Component {...pageProps} />
+                </Layout>
+              </ToastProvider>
+            </LanguageProvider>
           </ThemeProvider>
         </div>
       </SessionProvider>
