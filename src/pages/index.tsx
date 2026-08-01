@@ -1,3 +1,8 @@
+import { HomeCommands } from "@/components/Home/HomeCommands";
+import { HomeFeatures } from "@/components/Home/HomeFeatures";
+import { HomeHowToUse } from "@/components/Home/HomeHowToUse";
+import { HomeIntro } from "@/components/Home/HomeIntro";
+import { HomeMetrics } from "@/components/Home/HomeMetrics";
 import SEO from "@/components/SEO";
 import { HomePageTextsSEO } from "@/components/SEO/seoTexts";
 
@@ -14,7 +19,11 @@ export default function Home() {
         url={seoText.url}
       />
 
-      <h1>home page</h1>
+      <HomeIntro />
+      <HomeFeatures />
+      <HomeHowToUse />
+      <HomeCommands />
+      <HomeMetrics />
     </div>
   );
 }
