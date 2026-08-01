@@ -1,13 +1,13 @@
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   IntroBadge,
   IntroCtas,
   IntroSection,
   IntroSubtitle,
   IntroTitle,
-} from "@/ui/styles/Pages/home/intro";
-import { Container, Cta, CtaGhost } from "@/ui/styles/Pages/home/styles";
+} from "@/homepage/styles/Pages/home/intro";
+import { Container, Cta, CtaGhost } from "@/homepage/styles/Pages/home/styles";
 
 export function HomeIntro() {
   const { t } = useLanguage();

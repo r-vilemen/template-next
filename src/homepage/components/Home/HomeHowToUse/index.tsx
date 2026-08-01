@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
 import { useState } from "react";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   HowToUseArrows,
   HowToUseNext,
@@ -9,14 +9,14 @@ import {
   HowToUseSection,
   HowToUseTab,
   HowToUseTabs,
-} from "@/ui/styles/Pages/home/howToUse";
+} from "@/homepage/styles/Pages/home/howToUse";
 import {
   CommandBlock,
   CommandCode,
   Container,
   SectionSubtitle,
   SectionTitle,
-} from "@/ui/styles/Pages/home/styles";
+} from "@/homepage/styles/Pages/home/styles";
 import { CopyCommandButton } from "../CopyCommandButton";
 
 export function HomeHowToUse() {

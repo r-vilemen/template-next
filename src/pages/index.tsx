@@ -1,10 +1,10 @@
-import { HomeCommands } from "@/components/Home/HomeCommands";
-import { HomeFeatures } from "@/components/Home/HomeFeatures";
-import { HomeHowToUse } from "@/components/Home/HomeHowToUse";
-import { HomeIntro } from "@/components/Home/HomeIntro";
-import { HomeMetrics } from "@/components/Home/HomeMetrics";
 import SEO from "@/components/SEO";
 import { HomePageTextsSEO } from "@/components/SEO/seoTexts";
+import { HomeCommands } from "@/homepage/components/Home/HomeCommands";
+import { HomeFeatures } from "@/homepage/components/Home/HomeFeatures";
+import { HomeHowToUse } from "@/homepage/components/Home/HomeHowToUse";
+import { HomeIntro } from "@/homepage/components/Home/HomeIntro";
+import { HomeMetrics } from "@/homepage/components/Home/HomeMetrics";
 
 export default function Home() {
   const seoText = HomePageTextsSEO;

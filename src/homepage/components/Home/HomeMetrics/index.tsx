@@ -1,6 +1,6 @@
-import { useCountUp } from "@/hooks/useCountUp";
-import { useInView } from "@/hooks/useInView";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useCountUp } from "@/homepage/hooks/useCountUp";
+import { useInView } from "@/homepage/hooks/useInView";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   MetricsCard,
   MetricsCtas,
@@ -8,14 +8,14 @@ import {
   MetricsHeading,
   MetricsSection,
   MetricsValue,
-} from "@/ui/styles/Pages/home/metrics";
+} from "@/homepage/styles/Pages/home/metrics";
 import {
   Container,
   Cta,
   CtaGhost,
   SectionSubtitle,
   SectionTitle,
-} from "@/ui/styles/Pages/home/styles";
+} from "@/homepage/styles/Pages/home/styles";
 
 function MetricCounter({
   value,

@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   BurgerButton,
   HeaderActions,
@@ -14,7 +14,7 @@ import {
   MobileMenuLink,
   ToggleButton,
   TogglePill,
-} from "@/ui/styles/Components/Header/styles";
+} from "@/homepage/styles/Components/Header/styles";
 
 const ANCHOR_IDS = ["features", "how-to-use", "commands", "metrics"];
 

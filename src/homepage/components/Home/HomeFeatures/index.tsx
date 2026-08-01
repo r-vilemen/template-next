@@ -1,5 +1,5 @@
-import { useInView } from "@/hooks/useInView";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useInView } from "@/homepage/hooks/useInView";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   FeatureCard,
   FeatureDescription,
@@ -7,8 +7,8 @@ import {
   FeaturesGrid,
   FeaturesSection,
   FeatureTitle,
-} from "@/ui/styles/Pages/home/features";
-import { Container, SectionSubtitle, SectionTitle } from "@/ui/styles/Pages/home/styles";
+} from "@/homepage/styles/Pages/home/features";
+import { Container, SectionSubtitle, SectionTitle } from "@/homepage/styles/Pages/home/styles";
 import { featureIcons } from "./icons";
 
 export function HomeFeatures() {

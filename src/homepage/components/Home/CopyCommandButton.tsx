@@ -1,6 +1,6 @@
-import { useCopyCommand } from "@/hooks/useCopyCommand";
-import { useLanguage } from "@/i18n/LanguageContext";
-import { CommandCopy } from "@/ui/styles/Pages/home/styles";
+import { useCopyCommand } from "@/homepage/hooks/useCopyCommand";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
+import { CommandCopy } from "@/homepage/styles/Pages/home/styles";
 
 interface CopyCommandButtonProps {
   command: string;

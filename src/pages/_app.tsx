@@ -3,9 +3,9 @@ import type { AppProps } from "next/app";
 import { Lexend_Deca, Montserrat } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "styled-components";
-import Layout from "@/components/Layout";
 import { ToastProvider } from "@/components/ui/Toast";
-import { LanguageProvider } from "@/i18n/LanguageContext";
+import Layout from "@/homepage/components/Layout";
+import { LanguageProvider } from "@/homepage/i18n/LanguageContext";
 import GlobalStyles from "@/ui/styles/GlobalStyles";
 import theme from "@/ui/styles/theme";
 

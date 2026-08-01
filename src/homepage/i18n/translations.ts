@@ -63,7 +63,7 @@ export const pt = {
         title: "Criar a partir do template",
         description:
           "Use o botão 'Use this template' no GitHub para criar um repositório e clone-o para a sua máquina.",
-        command: "git clone https://github.com/seu-usuario/template-next.git meu-projeto",
+        command: "git clone https://github.com/r-vilemen/template-next.git meu-projeto",
       },
       {
         title: "Variáveis de ambiente",
@@ -188,7 +188,7 @@ export const en: Translation = {
         title: "Create from template",
         description:
           "Use the 'Use this template' button on GitHub to create a repository and clone it to your machine.",
-        command: "git clone https://github.com/seu-usuario/template-next.git my-project",
+        command: "git clone https://github.com/r-vilemen/template-next.git my-project",
       },
       {
         title: "Environment variables",

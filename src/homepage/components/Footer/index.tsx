@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   FooterBottom,
   FooterCol,
@@ -8,7 +8,7 @@ import {
   FooterSection,
   FooterText,
   FooterTitle,
-} from "@/ui/styles/Components/Footer/styles";
+} from "@/homepage/styles/Components/Footer/styles";
 import { currentYear } from "@/utils/functions/getDate";
 
 const TECHNOLOGIES = ["Next.js", "React", "styled-components", "Serwist", "Auth.js"];
@@ -29,7 +29,11 @@ export function Footer() {
           <FooterTitle>{footer.resources}</FooterTitle>
           <FooterLink href="/login">{footer.login}</FooterLink>
           <FooterLink href="/dashboard">{footer.dashboard}</FooterLink>
-          <FooterLink href="https://github.com" target="_blank" rel="noreferrer">
+          <FooterLink
+            href="https://github.com/r-vilemen/template-next"
+            target="_blank"
+            rel="noreferrer"
+          >
             {footer.github}
           </FooterLink>
         </FooterCol>

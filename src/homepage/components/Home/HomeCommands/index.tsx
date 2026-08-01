@@ -1,17 +1,17 @@
-import { useLanguage } from "@/i18n/LanguageContext";
+import { useLanguage } from "@/homepage/i18n/LanguageContext";
 import {
   CommandLabel,
   CommandList,
   CommandRow,
   CommandsSection,
-} from "@/ui/styles/Pages/home/commands";
+} from "@/homepage/styles/Pages/home/commands";
 import {
   CommandBlock,
   CommandCode,
   Container,
   SectionSubtitle,
   SectionTitle,
-} from "@/ui/styles/Pages/home/styles";
+} from "@/homepage/styles/Pages/home/styles";
 import { CopyCommandButton } from "../CopyCommandButton";
 
 export function HomeCommands() {
