@@ -1,107 +1,139 @@
 # Next.js Template Project
 
-Este projeto serve como um **template base** para iniciar rapidamente novos projetos em Next.js. A ideia é minimizar a necessidade de configurar tudo do zero sempre que for criar uma nova aplicação ou testar novas funcionalidades. Este template já inclui diversas funções comuns, componentes reutilizáveis e uma organização de pastas eficiente.
+Template base para iniciar rapidamente projetos **Next.js**. Já vem com PWA (Serwist), styled-components, TypeScript estrito, Biome, testes (Vitest) e CI configurados.
 
 ## 🛠 Tecnologias Utilizadas
 
-- **Next.js**: Framework React para criação de aplicações web.
-- **TypeScript**: Superset do JavaScript para tipagem estática.
-- **Styled-Components**: Para a estilização dos componentes com CSS-in-JS.
-- **ESLint**: Configurado para manter o código limpo e padronizado.
+- **Next.js 16** (Pages Router + App Router para rotas especiais) + **React 19** + TypeScript estrito
+- **Styled-Components** para estilos CSS-in-JS com temas
+- **PWA**: [Serwist](https://serwist.pages.dev/) com **Turbopack** — service worker gerado em build e servido em `/serwist/sw.js`
+- **Biome**: formatação, lint e organização de imports (substitui ESLint/Prettier)
+- **Vitest + Testing Library**: testes unitários e de componentes
+- **Husky + lint-staged**: hooks de pré-commit
+- **GitHub Actions**: CI (check, typecheck, testes e build)
+- **Auth.js v5 (next-auth)**: login com credenciais demo (`admin@example.com` / `admin123`)
 
 ## 📂 Estrutura de Pastas
-
-Aqui está a organização das pastas, seguindo as melhores práticas para escalar projetos:
 
 ```bash
 src/
 │
-├── components/                  # Componentes reutilizáveis em várias páginas
-│   ├── Footer/                  # Componente de rodapé
-│   ├── Header/                  # Componente de cabeçalho
-│   └── SEO/                     # Componente de otimização para motores de busca
+├── components/                  # Componentes reutilizáveis
+│   ├── Footer/                  # Rodapé
+│   ├── Header/                  # Cabeçalho
+│   ├── Layout/                  # Layout base (Header + main + Footer)
+│   ├── Links/                   # Tags <head> (manifest, ícones)
+│   └── SEO/                     # Meta tags e SEO por página
 │
-├── pages/                       # Páginas da aplicação (Next.js)
-│   ├── _app.tsx                 # Customização do App padrão do Next.js
-│   ├── _document.tsx            # Customização do Document padrão do Next.js
-│   └── index.tsx                # Página inicial
+├── pages/                       # Páginas da aplicação (Pages Router)
+│   ├── _app.tsx                 # Providers globais (auth, tema, PWA, fontes)
+│   ├── _document.tsx            # Documento customizado (SSR styled-components)
+│   ├── index.tsx                # Página inicial
+│   ├── login/                   # Página de login (Auth.js)
+│   ├── dashboard/               # Página protegida (withAuth)
+│   └── 404/                     # Página de erro 404
 │
-├── services/
-│   └── api/                     # Serviços de API (chamadas e configuração)
+├── app/                         # App Router (rotas especiais)
+│   ├── api/auth/[...nextauth]/  # Route handler do Auth.js
+│   ├── serwist/[path]/          # Route handler que serve o service worker
+│   └── sw.ts                    # Service worker (Serwist + Turbopack)
+│
+├── auth.ts                      # Configuração do Auth.js v5
+├── lib/                         # Utilitários de servidor (withAuth)
+├── services/api/                # Camada de API (wrapper de fetch)
+├── components/
+│   ├── ui/                      # Componentes base (Button, Input, Modal, Toast, Spinner)
+│   └── ...
 │
 ├── ui/
-│   ├── assets/                  # Recursos estáticos, como ícones e imagens
-│   │   ├── icons/               # Ícones em SVG ou outros formatos
-│   │   └── images/              # Imagens comuns
-│   └── styles/                  # Estilos globais e temas
+│   ├── assets/                  # Ícones e imagens
+│   └── styles/                  # Estilos globais e tema
+│       ├── theme.ts             # Tema (cores, fontes, breakpoints)
+│       ├── GlobalStyles.ts      # Reset e estilos globais
+│       └── styles.d.ts          # Tipagem do tema para styled-components
 │
-├── utils/
-│     functions/               # Funções utilitárias que são reutilizadas em vários projetos
-│     ├── getDate.ts           # Função para obter data formatada
-│     ├── hexToRgba.ts         # Função para converter HEX para RGBA
-│     ├── scrollToElement.ts   # Função de scroll suave para elementos
-│     └── valueFormat.ts       # Função para formatação de valores
+└── utils/
+    └── functions/               # Funções utilitárias
+        ├── getDate.ts           # Ano, mês e dia atuais
+        ├── hexToRgba.ts         # Conversão de HEX para RGBA
+        ├── scrollToElement.ts   # Scroll suave até um elemento
+        └── valueFormat.ts       # Formatação de valores (BRL)
 ```
-
-### Componentes Reutilizáveis
-
-- **Header**: Componente padrão de cabeçalho que pode ser facilmente customizado para cada aplicação.
-- **Footer**: Componente de rodapé para inclusão de links de redes sociais, direitos autorais, etc.
-- **SEO**: Componente que facilita a configuração de meta tags e SEO, permitindo que cada página defina suas próprias propriedades de SEO.
-
-### Funções Utilitárias
-
-Este template inclui funções utilitárias que são comuns em várias aplicações:
-
-- **getDate.ts**: Funções para obter o ano, mês e dia atuais.
-- **hexToRgba.ts**: Converte uma cor hexadecimal em rgba, permitindo definir a opacidade.
-- **scrollToElement.ts**: Faz scroll suave até um elemento referenciado na página.
-- **valueFormat.ts**: Formata um valor numérico para o formato de moeda no momento, apenas para moeda brasileira (BRL).
-
-### Estilos e Temas
-
-O projeto já vem configurado com **styled-components**, permitindo a criação de temas globais e estilos reutilizáveis.
-
-### SEO
-
-A configuração de SEO já está preparada, permitindo o gerenciamento de meta tags e títulos de página diretamente através do componente **SEO**.
 
 ## 🔧 Como Usar
 
-1. Clone o repositório:
-
-```bash
-git clone https://github.com/r-vilemen/template-next.git
-```
-
-2.Instale as dependências:
+1. Clone o repositório e instale as dependências:
 
 ```bash
 npm install
-# ou
-yarn install
 ```
 
-3.Rode o projeto em ambiente de desenvolvimento:
+2. Copie as variáveis de ambiente e gere um secret para o Auth.js:
+
+```bash
+cp .env.example .env.local
+npx auth secret
+```
+
+3. Rode em desenvolvimento:
 
 ```bash
 npm run dev
-# ou
-yarn dev
 ```
 
-4.Acesse o projeto no navegador:
+Acesse `http://localhost:3000`.
 
-```text
-http://localhost:3000
+## 📜 Scripts
+
+| Script             | Descrição                                     |
+| ------------------ | --------------------------------------------- |
+| `npm run dev`      | Ambiente de desenvolvimento (Turbopack)       |
+| `npm run build`    | Build de produção (Turbopack)                 |
+| `npm start`        | Servidor de produção                          |
+| `npm run lint`     | Lint com Biome                                |
+| `npm run format`   | Formatação com Biome                          |
+| `npm run check`    | Formatação + lint + organização de imports    |
+| `npm run typecheck`| Verificação de tipos (tsc --noEmit)           |
+| `npm test`         | Executa os testes (Vitest)                    |
+| `npm run test:watch` | Executa os testes em modo watch             |
+
+## 🧪 Testes
+
+Os testes ficam colados aos arquivos utilitários (`*.test.ts`) e são executados com Vitest em ambiente `jsdom`.
+
+## 🚀 PWA
+
+O service worker é gerado durante o build pelo Serwist com **Turbopack** (`src/app/sw.ts`, empacotado via esbuild) e servido em `/serwist/sw.js` pelo route handler `src/app/serwist/[path]/route.ts`. O registro é feito pelo `SerwistProvider` no `_app.tsx`; em desenvolvimento o SW fica desabilitado.
+
+## 🔐 Autenticação
+
+Auth.js v5 configurado em `src/auth.ts` com provider de credenciais **demo** (`admin@example.com` / `admin123`). O route handler fica em `src/app/api/auth/[...nextauth]/route.ts` e páginas protegidas usam `withAuth` (`src/lib/withAuth.ts`) no `getServerSideProps`.
+
+## 🚀 Iniciar um novo projeto a partir deste template
+
+1. **Crie o repositório** usando este template e clone-o.
+2. **Renomeie o projeto** no `package.json` (campo `name`) e ajuste a `src/config/site.ts` (nome do site, autor, descrição, tema e URL de produção).
+3. **Copie e preencha as variáveis de ambiente**:
+
+```bash
+cp .env.example .env.local
+npx auth secret
 ```
 
-## 🚀 Próximos Passos
+4. **Instale e verifique**:
 
-- Adicionar mais componentes reutilizáveis, como **modais**, **botões customizados**, etc.
-- Incluir mais funções utilitárias, como tratativas de erros e manipulação de strings.
-- Implementar autenticação JWT e integração com serviços como Firebase ou Supabase.
+```bash
+npm install
+npm run check
+npm run typecheck
+npm test
+npm run build
+```
+
+5. **Comece a desenvolver**: adicione páginas em `src/pages/` e componentes em `src/components/`. Para autenticar uma página, use `withAuth` no `getServerSideProps`. Para chamadas de API, use `src/services/api`.
+
+> O Node.js v24+ é necessário (`.nvmrc` incluído). A página de login e o dashboard demo podem ser removidos ao trocar o provider de credenciais pelo de produção.
 
 ## 📄 Licença
 
-Este projeto está sob a licença MIT. Sinta-se à vontade para usá-lo, modificar e compartilhar como desejar.
+MIT. Sinta-se à vontade para usar, modificar e compartilhar.
