@@ -1,56 +1,70 @@
 import { createGlobalStyle } from "styled-components";
 
 const GlobalStyles = createGlobalStyle`
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f5f5f5;
-        color: #333;
-    }
+  body {
+    font-family: ${({ theme }) => theme.fonts.primary};
+    background-color: ${({ theme }) => theme.colors.backgrounds.tertiary};
+    color: ${({ theme }) => theme.colors.text.tertiary};
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-    button {
-        cursor: pointer;
+  button {
+    cursor: pointer;
 
-        :disabled {
-            cursor: not-allowed;
-        }
+    :disabled {
+      cursor: not-allowed;
     }
+  }
 
-    /* add custom scrollbar in global project 👇🏼👇🏼👻 */
-    ::-webkit-scrollbar {
-      width: 5px;
-    }
+  html {
+    scroll-behavior: smooth;
+  }
 
-    ::-webkit-scrollbar-track {
-      background: ${(props) => props.theme.colors.backgrounds.primary};
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
+  }
 
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(100deg, 
-        ${(props) => props.theme.colors.backgrounds.primary}
-        20%, 
-        ${(props) => props.theme.colors.backgrounds.quaternary}
-        50%, 
-        ${(props) => props.theme.colors.backgrounds.quaternary} 
-        100%);
-      border-radius: 20px;
-    }
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
 
-    /* Text selected color 👇🏼👇🏼👻 */
-    ::-moz-selection {
-      color: ${(props) => props.theme.colors.text.quaternary};
-      background: ${(props) => props.theme.colors.backgrounds.quaternary};
-    }
-    ::selection {
-      color: ${(props) => props.theme.colors.text.quaternary};
-      background: ${(props) => props.theme.colors.backgrounds.quaternary};
-    }
+  ::-webkit-scrollbar-track {
+    background: ${({ theme }) => theme.colors.backgrounds.primary};
+  }
 
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      100deg,
+      ${({ theme }) => theme.colors.backgrounds.primary} 20%,
+      ${({ theme }) => theme.colors.backgrounds.quaternary} 50%,
+      ${({ theme }) => theme.colors.backgrounds.quaternary} 100%
+    );
+    border-radius: 20px;
+  }
+
+  ::-moz-selection {
+    color: ${({ theme }) => theme.colors.text.quaternary};
+    background: ${({ theme }) => theme.colors.backgrounds.quaternary};
+  }
+
+  ::selection {
+    color: ${({ theme }) => theme.colors.text.quaternary};
+    background: ${({ theme }) => theme.colors.backgrounds.quaternary};
+  }
 `;
 
 export default GlobalStyles;

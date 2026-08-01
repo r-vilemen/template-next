@@ -1,6 +1,10 @@
-import React from "react";
 import SEO from "@/components/SEO";
 import { HomePageTextsSEO } from "@/components/SEO/seoTexts";
+import { HomeCommands } from "@/homepage/components/Home/HomeCommands";
+import { HomeFeatures } from "@/homepage/components/Home/HomeFeatures";
+import { HomeHowToUse } from "@/homepage/components/Home/HomeHowToUse";
+import { HomeIntro } from "@/homepage/components/Home/HomeIntro";
+import { HomeMetrics } from "@/homepage/components/Home/HomeMetrics";
 
 export default function Home() {
   const seoText = HomePageTextsSEO;
@@ -13,10 +17,13 @@ export default function Home() {
         keywords={seoText.keywords}
         author={seoText.author}
         url={seoText.url}
-        image={seoText.image}
       />
 
-      <h1>home page</h1>
+      <HomeIntro />
+      <HomeFeatures />
+      <HomeHowToUse />
+      <HomeCommands />
+      <HomeMetrics />
     </div>
   );
 }

@@ -1,33 +1,21 @@
-// 🔻Esta função converte uma cor hexadecimal em uma cor rgba.
-// 🔻O primeiro parâmetro é a cor hexadecimal e o segundo é a opacidade da cor rgba.
-
-// ✅ O seu uso foi necessário para adicionar um efeito de transparência na cor de fundo do ButtonComponent.
-
 export function hexToRgba(hex: string, opacity: number): string {
-  let r = 0,
-    g = 0,
-    b = 0;
+  const normalized = hex.replace("#", "");
 
-  // Convertendo cores hexadecimais de 3 dígitos
-  if (hex.length === 4) {
-    r = parseInt(hex[1] + hex[1], 16);
-    g = parseInt(hex[2] + hex[2], 16);
-    b = parseInt(hex[3] + hex[3], 16);
-
-    // Convertendo cores hexadecimais de 6 dígitos
-  } else if (hex.length === 7) {
-    r = parseInt(hex[1] + hex[2], 16);
-    g = parseInt(hex[3] + hex[4], 16);
-    b = parseInt(hex[5] + hex[6], 16);
+  if (!/^[0-9a-fA-F]{3}$/.test(normalized) && !/^[0-9a-fA-F]{6}$/.test(normalized)) {
+    return `rgba(0, 0, 0, ${opacity})`;
   }
+
+  const expanded =
+    normalized.length === 3
+      ? normalized
+          .split("")
+          .map((char) => char + char)
+          .join("")
+      : normalized;
+
+  const r = parseInt(expanded.slice(0, 2), 16);
+  const g = parseInt(expanded.slice(2, 4), 16);
+  const b = parseInt(expanded.slice(4, 6), 16);
 
   return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 }
-
-//! MODO DE USAR:
-
-// import styled from "styled-components";
-// import { hexToRgba } from "@/utils/functions/hexToRgba";
-
-// background-color: ${({ theme }) =>
-//   hexToRgba(theme.colors.backgrounds.secondary, 0.2)};
