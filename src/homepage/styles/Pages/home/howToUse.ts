@@ -7,10 +7,10 @@ export const HowToUseSection = styled(Section)`
 
 export const HowToUseTabs = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-top: 40px;
-  overflow-x: auto;
-  padding-bottom: 4px;
 
   @media ${({ theme }) => theme.breaks.md} {
     justify-content: center;

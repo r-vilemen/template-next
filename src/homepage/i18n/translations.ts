@@ -80,6 +80,12 @@ export const pt = {
         description: "Inicie o servidor de desenvolvimento e acesse http://localhost:3000.",
         command: "npm run dev",
       },
+      {
+        title: "Remover o layout de exemplo",
+        description:
+          "O template inclui um layout de demonstração em src/homepage. Para começar do zero, apague a pasta e reverta _app.tsx, index.tsx e GlobalStyles.ts (ou use o botão de remoção no dev mode).",
+        command: "rm -rf src/homepage",
+      },
     ],
   },
   commands: {
@@ -204,6 +210,12 @@ export const en: Translation = {
         title: "Run in dev",
         description: "Start the dev server and open http://localhost:3000.",
         command: "npm run dev",
+      },
+      {
+        title: "Remove the example layout",
+        description:
+          "The template ships with a demo layout in src/homepage. To start clean, delete the folder and revert _app.tsx, index.tsx and GlobalStyles.ts (or use the remove button in dev mode).",
+        command: "rm -rf src/homepage",
       },
     ],
   },
