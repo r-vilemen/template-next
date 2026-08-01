@@ -1,82 +1,47 @@
 import Head from "next/head";
+import type { FC } from "react";
+import { siteConfig } from "@/config/site";
+
+const toAbsoluteUrl = (path: string): string =>
+  path.startsWith("http") ? path : `${siteConfig.url}${path.startsWith("/") ? "" : "/"}${path}`;
 
 interface SEOProps {
   title: string;
   description: string;
-  keywords: string;
-  author: string;
+  keywords?: string;
+  author?: string;
   url: string;
-  image: string;
+  image?: string;
+  noindex?: boolean;
 }
 
-const SEO: React.FC<SEOProps> = ({
-  title,
-  description,
-  keywords,
-  author,
-  url,
-  image,
-}) => (
-  <Head>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <meta name="author" content={author} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={image} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
-  </Head>
-);
+const SEO: FC<SEOProps> = ({ title, description, keywords, author, url, image, noindex }) => {
+  const absoluteUrl = toAbsoluteUrl(url);
+  const absoluteImage = image ? toAbsoluteUrl(image) : undefined;
+
+  return (
+    <Head>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
+      {author && <meta name="author" content={author} />}
+      <link rel="canonical" href={absoluteUrl} />
+      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+
+      <meta property="og:locale" content="pt_BR" />
+      <meta property="og:site_name" content={siteConfig.name} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={absoluteUrl} />
+      {absoluteImage && <meta property="og:image" content={absoluteImage} />}
+
+      <meta name="twitter:card" content={absoluteImage ? "summary_large_image" : "summary"} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      {absoluteImage && <meta name="twitter:image" content={absoluteImage} />}
+    </Head>
+  );
+};
 
 export default SEO;
-
-//! 🔸 MODO DE USO:
-
-//! (RECOMENDADO)
-
-//? import SEO from "@/components/SEO";
-//? import { ExemploPageTextsSEO } from "@/components/SEO/seoTexts";
-
-//? const seoText = ExemploPageTextsSEO;
-
-//?     <SEO
-//?       title={seoText.title}
-//?       description={seoText.description}
-//?       keywords={seoText.keywords}
-//?       author={seoText.author}
-//?       url={seoText.url}
-//?       image={seoText.image}
-//?     />
-
-//! OU
-
-//? import SEO from '../components/SEO';
-
-//? <SEO
-//? title="Título aqui"
-//? description="Descrição do conteúdo"
-//? keywords="palavra-chave1, palavra-chave2, palavra-chave3"
-//? author="Seu Nome"
-//? url="https://www.seusite.com"
-//? image="https://www.seusite.com/imagem.jpg"
-//? />
-
-//! OU
-
-//? import SEO from '../components/SEO';
-//? import { LoginPageTextsSEO } from "@/components/SEO/seoTexts";
-
-//? <SEO
-//? title={LoginPageTextsSEO.title}
-//? description={LoginPageTextsSEO.description}
-//? keywords={LoginPageTextsSEO.keywords}
-//? author={LoginPageTextsSEO.author}
-//? url={LoginPageTextsSEO.url}
-//? image={LoginPageTextsSEO.image}
-//? />
