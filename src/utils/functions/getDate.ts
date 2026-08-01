@@ -1,17 +1,5 @@
-export const currencyYear = () => {
-  const date = new Date();
-  const year = date.getFullYear();
-  return year;
-};
+export const currentYear = () => new Date().getFullYear();
 
-export const currencyMonth = () => {
-  const date = new Date();
-  const month = date.getMonth();
-  return month;
-};
+export const currentMonth = () => new Date().getMonth();
 
-export const currencyDay = () => {
-  const date = new Date();
-  const day = date.getDate();
-  return day;
-};
+export const currentDay = () => new Date().getDate();

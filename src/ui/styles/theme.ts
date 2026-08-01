@@ -1,8 +1,12 @@
 const theme = {
+  fonts: {
+    primary: "var(--font-lexend), var(--font-montserrat), sans-serif",
+    secondary: "var(--font-montserrat), var(--font-lexend), sans-serif",
+  },
   breaks: {
     minimobile: "max-width: 340px",
     mobile: "max-width: 767px",
-    tablet: "768px <= width <= 1024px",
+    tablet: "min-width: 768px and max-width: 1023px",
     desktop: "min-width: 1024px",
     xs: "min-width: 0px",
     sm: "min-width: 576px",
@@ -19,7 +23,7 @@ const theme = {
       quaternary: "#12b072",
       quinary: "#232323",
       sextenary: "#A4B8B0",
-      septenary: "#527165 ",
+      septenary: "#527165",
     },
     text: {
       primary: "#ffffff",
@@ -31,8 +35,8 @@ const theme = {
     border: {
       colors: {
         primary: "#ffffff",
-        secundary: "#2AFAA8",
-        terciary: "#797979",
+        secondary: "#2AFAA8",
+        tertiary: "#797979",
         quaternary: "#b3edd2",
         quinary: "#BCBEC0",
       },
@@ -41,16 +45,16 @@ const theme = {
   sizes: {
     font: {
       primary: "1rem",
-      secundary: "1.5rem",
-      terciary: "2rem",
+      secondary: "1.5rem",
+      tertiary: "2rem",
     },
     border: {
       primary: "2px",
-      secundary: "1px",
+      secondary: "1px",
       radius: {
         primary: "9px",
-        secudary: "36px",
-        teriary: "25px",
+        secondary: "36px",
+        tertiary: "25px",
       },
     },
   },
