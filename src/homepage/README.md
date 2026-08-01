@@ -34,6 +34,22 @@ Features, Como usar, Comandos, Métricas), i18n leve pt/en e hooks auxiliares
 5. **Verifique** que tudo funciona antes de seguir:
    `npm run check` · `npm run typecheck` · `npm test` · `npm run dev`
 
+## Remover com um clique (apenas em dev)
+
+Rodando `npm run dev`, aparece no canto inferior direito o botão
+**Remover layout de exemplo**. Ao clicar, um modal de confirmação exige a ação
+explícita **Remover e limpar** antes de apagar — para evitar exclusão acidental.
+
+O botão dispara `POST /api/remove-homepage`, que:
+
+1. Reverte `src/pages/_app.tsx`, `src/pages/index.tsx` e
+   `src/ui/styles/GlobalStyles.ts` para o estado placeholder;
+2. Apaga a pasta `src/homepage`;
+3. Apaga a própria rota (`src/pages/api/remove-homepage.ts`).
+
+A rota só responde em desenvolvimento (`NODE_ENV === "development"`); em
+produção ela retorna `403`, e o badge fica oculto fora do dev mode.
+
 ## Último passo: excluir o layout
 
 1. **Apague a pasta:**

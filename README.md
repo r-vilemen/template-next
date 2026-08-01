@@ -19,11 +19,11 @@ Template base para iniciar rapidamente projetos **Next.js**. Já vem com PWA (Se
 src/
 │
 ├── components/                  # Componentes reutilizáveis
-│   ├── Footer/                  # Rodapé
-│   ├── Header/                  # Cabeçalho
-│   ├── Layout/                  # Layout base (Header + main + Footer)
 │   ├── Links/                   # Tags <head> (manifest, ícones)
 │   └── SEO/                     # Meta tags e SEO por página
+│
+├── homepage/                    # Layout de exemplo (Header, Footer, Layout,
+│                                # seções da home, i18n, hooks e estilos)
 │
 ├── pages/                       # Páginas da aplicação (Pages Router)
 │   ├── _app.tsx                 # Providers globais (auth, tema, PWA, fontes)
@@ -133,6 +133,50 @@ npm run build
 5. **Comece a desenvolver**: adicione páginas em `src/pages/` e componentes em `src/components/`. Para autenticar uma página, use `withAuth` no `getServerSideProps`. Para chamadas de API, use `src/services/api`.
 
 > O Node.js v24+ é necessário (`.nvmrc` incluído). A página de login e o dashboard demo podem ser removidos ao trocar o provider de credenciais pelo de produção.
+
+## 🧹 Removendo o layout de exemplo (homepage)
+
+O template inclui um layout de exemplo opcional, consolidado em `src/homepage/`:
+Header fixo com scrollspy, Footer com ano dinâmico, 5 seções na homepage (Intro,
+Features, Como usar, Comandos, Métricas), i18n pt/en e hooks auxiliares.
+
+> Guia completo e detalhado: [`src/homepage/README.md`](src/homepage/README.md)
+
+### Opção automática (dev mode)
+
+Rodando `npm run dev`, um botão fixo **Remover layout de exemplo** aparece no
+canto inferior direito. Ele exige confirmação (modal com **Remover e limpar**)
+e dispara `POST /api/remove-homepage`, que reverte os arquivos de wiring,
+apaga `src/homepage` e se auto-destrói. A rota só executa em desenvolvimento
+(fora dele responde `403`) e o badge fica oculto.
+
+Para excluir manualmente, siga a ordem:
+
+1. **Apague a pasta `src/homepage/`:**
+
+```bash
+rm -rf src/homepage
+# Windows (PowerShell):
+# Remove-Item -Recurse -Force src/homepage
+```
+
+2. **Reverta `src/pages/_app.tsx`** — remova o `Layout` e o `LanguageProvider`,
+   deixando apenas o `<ToastProvider>` em volta de `<Component {...pageProps} />`.
+3. **Reverta `src/pages/index.tsx`** — troque os imports/seções de
+   `@/homepage/components/Home/…` pelo placeholder original (`<h1>home page</h1>`).
+4. **Reverta `src/ui/styles/GlobalStyles.ts`** — remova o bloco de
+   `scroll-behavior: smooth` e o `@media (prefers-reduced-motion: reduce)`.
+5. **Verifique:**
+
+```bash
+npm run check
+npm run typecheck
+npm test
+npm run build
+```
+
+Depois disso, `/login` e `/dashboard` renderizam sem Header/Footer/Layout, em um
+estado minimalista pronto para o seu próprio layout.
 
 ## 📄 Licença
 
