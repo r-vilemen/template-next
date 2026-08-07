@@ -3,19 +3,31 @@ import path from "node:path";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 const SNAPSHOTS = {
-  app: `import type { AppProps } from "next/app";
+  app: `import { SerwistProvider } from "@serwist/turbopack/react";
+import type { AppProps } from "next/app";
+import { Lexend_Deca, Montserrat } from "next/font/google";
+import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "styled-components";
 import { ToastProvider } from "@/components/ui/Toast";
 import GlobalStyles from "@/ui/styles/GlobalStyles";
 import theme from "@/ui/styles/theme";
 
+const lexend = Lexend_Deca({ subsets: ["latin"], variable: "--font-lexend" });
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
+
 const App = ({ Component, pageProps }: AppProps) => (
-  <ThemeProvider theme={theme}>
-    <GlobalStyles />
-    <ToastProvider>
-      <Component {...pageProps} />
-    </ToastProvider>
-  </ThemeProvider>
+  <SerwistProvider swUrl="/serwist/sw.js" disable={process.env.NODE_ENV !== "production"}>
+    <SessionProvider session={pageProps.session}>
+      <div className={\`\${lexend.className} \${lexend.variable} \${montserrat.variable}\`}>
+        <ThemeProvider theme={theme}>
+          <GlobalStyles />
+          <ToastProvider>
+            <Component {...pageProps} />
+          </ToastProvider>
+        </ThemeProvider>
+      </div>
+    </SessionProvider>
+  </SerwistProvider>
 );
 
 export default App;

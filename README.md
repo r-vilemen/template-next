@@ -161,7 +161,8 @@ rm -rf src/homepage
 ```
 
 2. **Reverta `src/pages/_app.tsx`** — remova o `Layout` e o `LanguageProvider`,
-   deixando apenas o `<ToastProvider>` em volta de `<Component {...pageProps} />`.
+   mantendo `SerwistProvider`, `SessionProvider`, as fontes e o `<ToastProvider>`
+   em volta de `<Component {...pageProps} />`.
 3. **Reverta `src/pages/index.tsx`** — troque os imports/seções de
    `@/homepage/components/Home/…` pelo placeholder original (`<h1>home page</h1>`).
 4. **Reverta `src/ui/styles/GlobalStyles.ts`** — remova o bloco de

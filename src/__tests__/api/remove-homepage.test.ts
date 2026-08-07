@@ -93,6 +93,7 @@ describe("remove-homepage API", () => {
     expect(res.body).toEqual({ success: true });
 
     expect(readRepo("src/pages/_app.tsx")).toContain("ToastProvider");
+    expect(readRepo("src/pages/_app.tsx")).toContain("SessionProvider");
     expect(readRepo("src/pages/index.tsx")).toContain("<h1>home page</h1>");
     expect(readRepo("src/ui/styles/GlobalStyles.ts")).toContain("createGlobalStyle");
     expect(repoExists("src/homepage")).toBe(false);
